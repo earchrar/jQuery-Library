@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>UI datepicker with div</title>
+        <link href="../libs/jquery-ui-1.14.1/jquery-ui.min.css" rel="stylesheet" type="text/css" />
+        <style type="text/css">
+
+        	*{
+        		box-sizing: border-box;
+        	}
+
+        	body{
+        		height: 100vh;
+
+        		display: flex;
+        		justify-content: center;
+        		align-items: center;
+        	}
+
+        	.container{
+        		width: 900px;
+        		background-color: #f4f4f4;
+        		padding: 20px;
+        	}
+
+        	.form-group{
+        		margin: 10px 0;
+        	}
+
+        	.form-group label{
+        		display: block;
+        		font-size: 20px;
+        		margin-bottom: 10px;
+        	}
+
+        	.justify-content-end{
+        		display: flex;
+        		justify-content: end;
+        	}
+        	
+        </style>
+	</head>
+	<body>
+
+		<div class="container">
+			
+			<form action="" method="">
+
+				<div class="form-group">
+					<label for="workingday">Working Day</label>
+					<div id="workingday"></div>
+				</div>
+
+				<div class="form-group">
+					<label for="multiviews">Multi Views</label>
+					<div id="multiviews"></div>
+				</div>
+
+				<div class="justify-content-end">
+					<button type="submit" id="btn" class="btn">Submit</button>
+				</div>
+				
+			</form>
+
+		</div>
+
+
+		<script src="../libs/jquery-3.7.1.min.js" type="text/javascript"></script>
+        <script src="../libs/jquery-ui-1.14.1/jquery-ui.min.js" type="text/javascript"></script>
+		<script type="text/javascript">
+
+            jQuery(document).ready(function(){
+
+            	$('#workingday').datepicker();
+
+            	$('#multiviews').datepicker({
+            		numberOfMonths:3,
+
+            		dateFormat: "yy-mm-dd", // 2025-05-01
+            		dateFormat: "dd-mm-yy", // 02-05-2025
+            		dateFormat: "dd-MM-yy", // 01-May-2025
+            		dateFormat: "dd/MM/yy", // 01/May/2025
+            		dateFormat: "dd MM yy"  // 01 May 2025
+
+            	});
+
+            	$('#btn').click(function(e){
+
+            		let getworkingday = $('#workingday').val();
+            		let getmultiviews = $('#multiviews').val();
+
+            		console.log("this is workingday = ",getworkingday);
+            		console.log("this is multiviews = ",getmultiviews);
+
+            		e.preventDefault();
+            	});
+            });
+
+		</script>
+		
+	</body>
+</html>
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
